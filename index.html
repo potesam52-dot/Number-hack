@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Search</title>
+</head>
+<body style="font-family:Arial;text-align:center;padding:25px">
+<h2>Number Search</h2>
+<input id="num" type="text" inputmode="numeric"
+maxlength="3" placeholder="3 digit number"
+style="font-size:24px;padding:12px;width:80%">
+<h2 id="result"></h2>
+<script>
+const data = {
+  "848": [6, "Red"],
+  "645": [6, "Red"]
+};
+document.getElementById("num").oninput = function() {
+  const r = document.getElementById("result");
+  const v = data[this.value];
+  r.textContent = this.value.length === 3
+    ? (v ? v[0] + " - " + v[1] : "Not found")
+    : "";
+  r.style.color = v ? v[1].toLowerCase() : "gray";
+};
+</script>
+</body>
+</html>
